@@ -63,8 +63,6 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <E extends Comparable<E>> void quicksort(IndexedUnsortedList<E> list) {
-		// TODO: Implement recursive quicksort algorithm
-		// System.out.println("Before: " + list);
 		if(list.size() == 1 || list.size() == 0) return; // Base case
 
 		E pivot = list.get(0);
@@ -82,13 +80,22 @@ public class Sort {
 		quicksort(larger);
 
 		// Combine lists
-		list = smaller;
-		list.addToRear(pivot);
-		for(E element : larger) {
-			list.addToRear(element);
+		int size = smaller.size(); 
+		for(int i = 0; i < list.size(); i++) {
+			if(i < size) {
+				list.set(i, smaller.get(i));
+			} else if(i == size) {
+				list.set(i, pivot);
+			} else {
+				list.set(i, larger.get(i - size - 1));
+			}
 		}
+		// list = smaller;
+		// list.addToRear(pivot);
+		// for(E element : larger) {
+		// 	list.addToRear(element);
+		// }
 
-		// System.out.println("After: " + list);
 	}
 	// private static <E extends Comparable<E>> IndexedUnsortedList<E> quicksort(IndexedUnsortedList<E> list, int startIndex, int endIndex) {
 
@@ -108,16 +115,14 @@ public class Sort {
 	 *            The Comparator used
 	 */
 	private static <E> void quicksort(IndexedUnsortedList<E> list, Comparator<E> c) {
-		// TODO: Implement recursive quicksort algorithm using Comparator
 		if(list.size() == 1 || list.size() == 0) return; // Base case
-		// System.out.println("Comparator, before: " + list);
 
 		E pivot = list.get(0);
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
 		for(int i = 1; i <= list.size() - 1; i++) {
 			E element = list.get(i);
-			if(c.compare(pivot, element) < 0) {
+			if(c.compare(element, pivot) < 0) {
 				smaller.add(element);
 			} else {
 				larger.add(element);
@@ -127,13 +132,22 @@ public class Sort {
 		quicksort(larger, c);
 
 		// Combine lists
-		list = smaller;
-		list.addToRear(pivot);
-		for(E element : larger) {
-			list.addToRear(element);
+		int size = smaller.size(); 
+		for(int i = 0; i < list.size(); i++) {
+			if(i < size) {
+				list.set(i, smaller.get(i));
+			} else if(i == size) {
+				list.set(i, pivot);
+			} else {
+				list.set(i, larger.get(i - size - 1));
+			}
 		}
+		// list = smaller;
+		// list.addToRear(pivot);
+		// for(E element : larger) {
+		// 	list.addToRear(element);
+		// }
 
-		// System.out.println("Comparator, after: " + list);
 	}
 	
 }
