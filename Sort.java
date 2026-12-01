@@ -68,6 +68,7 @@ public class Sort {
 		E pivot = list.get(0);
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
+		// TODO make this faster - Jenna
 		for(int i = 1; i <= list.size() - 1; i++) {
 			E element = list.get(i);
 			if(element.compareTo(pivot) < 0) {
@@ -80,6 +81,7 @@ public class Sort {
 		quicksort(larger);
 
 		// Combine lists
+		// TODO make this faster - Caleb
 		int size = smaller.size(); 
 		for(int i = 0; i < list.size(); i++) {
 			if(i < size) {
@@ -120,6 +122,7 @@ public class Sort {
 		E pivot = list.get(0);
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
+		// TODO make this faster - Annette
 		for(int i = 1; i <= list.size() - 1; i++) {
 			E element = list.get(i);
 			if(c.compare(element, pivot) < 0) {
@@ -132,6 +135,7 @@ public class Sort {
 		quicksort(larger, c);
 
 		// Combine lists
+		// TODO make this faster - Aaron & Luis
 		int size = smaller.size(); 
 		for(int i = 0; i < list.size(); i++) {
 			if(i < size) {
