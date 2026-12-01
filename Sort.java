@@ -63,45 +63,36 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <E extends Comparable<E>> void quicksort(IndexedUnsortedList<E> list) {
-		// System.out.println(list);
-		list = quicksort(list, 0, list.size() - 1);
-		// System.out.println(list);
-	}
-	private static <E extends Comparable<E>> IndexedUnsortedList<E> quicksort(IndexedUnsortedList<E> list, int startIndex, int endIndex) {
 		// TODO: Implement recursive quicksort algorithm
-		if(list.size() == 1) return list; // Base case
-		if(startIndex < 0 || endIndex >= list.size() || startIndex > endIndex) return list;
+		// System.out.println("Before: " + list);
+		if(list.size() == 1 || list.size() == 0) return; // Base case
 
-		// System.out.println(list);
-
-		E pivot = list.get(endIndex);
+		E pivot = list.get(0);
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
-		for(int i = startIndex; i < endIndex; i++) {
+		for(int i = 1; i <= list.size() - 1; i++) {
 			E element = list.get(i);
 			if(element.compareTo(pivot) < 0) {
 				smaller.add(element);
 			} else {
-				larger.add(list.get(i));
+				larger.add(element);
 			}
 		}
-		smaller = quicksort(smaller, 0, smaller.size() - 1);
-		larger = quicksort(larger, 0, larger.size() - 1);
-
-		// System.out.println("Smaller: " + smaller);
-		// System.out.println("Pivot: " + pivot);
+		quicksort(smaller);
+		quicksort(larger);
 
 		// Combine lists
-		IndexedUnsortedList<E> newList = smaller;
-		newList.addToRear(pivot);
+		list = smaller;
+		list.addToRear(pivot);
 		for(E element : larger) {
-			newList.addToRear(element);
+			list.addToRear(element);
 		}
 
-		// System.out.println("Sorted list: " + larger);
-
-		return newList;
+		// System.out.println("After: " + list);
 	}
+	// private static <E extends Comparable<E>> IndexedUnsortedList<E> quicksort(IndexedUnsortedList<E> list, int startIndex, int endIndex) {
+
+	// }
 		
 	/**
 	 * Quicksort algorithm to sort objects in a list 
@@ -118,7 +109,31 @@ public class Sort {
 	 */
 	private static <E> void quicksort(IndexedUnsortedList<E> list, Comparator<E> c) {
 		// TODO: Implement recursive quicksort algorithm using Comparator
-		
+		if(list.size() == 1 || list.size() == 0) return; // Base case
+		// System.out.println("Comparator, before: " + list);
+
+		E pivot = list.get(0);
+		IndexedUnsortedList<E> smaller = newList();
+		IndexedUnsortedList<E> larger = newList();
+		for(int i = 1; i <= list.size() - 1; i++) {
+			E element = list.get(i);
+			if(c.compare(pivot, element) < 0) {
+				smaller.add(element);
+			} else {
+				larger.add(element);
+			}
+		}
+		quicksort(smaller, c);
+		quicksort(larger, c);
+
+		// Combine lists
+		list = smaller;
+		list.addToRear(pivot);
+		for(E element : larger) {
+			list.addToRear(element);
+		}
+
+		// System.out.println("Comparator, after: " + list);
 	}
 	
 }
