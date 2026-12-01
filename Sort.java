@@ -81,22 +81,23 @@ public class Sort {
 		quicksort(larger);
 
 		// Combine lists
-		// TODO make this faster - Caleb
-		int size = smaller.size(); 
-		for(int i = 0; i < list.size(); i++) {
-			if(i < size) {
-				list.set(i, smaller.get(i));
-			} else if(i == size) {
-				list.set(i, pivot);
-			} else {
-				list.set(i, larger.get(i - size - 1));
-			}
+		//empty original list of unsorted elements
+		while (!list.isEmpty()){
+			list.removeFirst();
 		}
-		// list = smaller;
-		// list.addToRear(pivot);
-		// for(E element : larger) {
-		// 	list.addToRear(element);
-		// }
+
+		//add the sorted smaller elements back in
+		while (!smaller.isEmpty()) {
+			list.addToRear(smaller.removeFirst());
+		}
+
+		//add the pivot in
+		list.addToRear(pivot);
+
+		//Add the sorted larger elements back in
+		while(!larger.isEmpty()) {
+			list.addToRear(larger.removeFirst());
+		}
 
 	}
 	// private static <E extends Comparable<E>> IndexedUnsortedList<E> quicksort(IndexedUnsortedList<E> list, int startIndex, int endIndex) {
@@ -134,7 +135,7 @@ public class Sort {
 		quicksort(smaller, c);
 		quicksort(larger, c);
 
-		// Combine lists
+		// Combine lists 
 		// TODO make this faster - Aaron & Luis
 		int size = smaller.size(); 
 		for(int i = 0; i < list.size(); i++) {
