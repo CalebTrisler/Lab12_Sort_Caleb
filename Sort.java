@@ -124,15 +124,19 @@ public class Sort {
 		E pivot = list.get(0);
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
-		// TODO make this faster - Annette
-		for(int i = 1; i <= list.size() - 1; i++) {
-			E element = list.get(i);
-			if(c.compare(element, pivot) < 0) {
+
+		Iterator<E> iterator = list.iterator();
+		iterator.next(); // Skip the first element because is the pivot.
+
+		while (iterator.hasNext()) {
+			E element = iterator.next();
+			if (c.compare(element, pivot) < 0) {
 				smaller.add(element);
 			} else {
 				larger.add(element);
 			}
 		}
+		
 		quicksort(smaller, c);
 		quicksort(larger, c);
 
