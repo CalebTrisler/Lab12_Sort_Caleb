@@ -1,4 +1,5 @@
 import java.util.Comparator;
+import java.util.Iterator;
 
 /**
  * Class for sorting lists that implement the IndexedUnsortedList interface,
@@ -113,7 +114,7 @@ public class Sort {
 	 * @param <E>
 	 *            The class of elements in the list
 	 * @param list
-	 *            The list to be sorted, implements IndexedUnsortedList interface 
+	 *            The list to be sorted, implements the IndexedUnsortedList interface 
 	 * @param c
 	 *            The Comparator used
 	 */
@@ -137,22 +138,21 @@ public class Sort {
 
 		// Combine lists 
 		// TODO make this faster - Aaron & Luis
-		int size = smaller.size(); 
-		for(int i = 0; i < list.size(); i++) {
-			if(i < size) {
-				list.set(i, smaller.get(i));
-			} else if(i == size) {
-				list.set(i, pivot);
-			} else {
-				list.set(i, larger.get(i - size - 1));
-			}
+		int index = 0;
+		Iterator<E> smallerIterator = smaller.iterator();
+		while (smallerIterator.hasNext()) {
+			list.set(index, smallerIterator.next());
+			index++;
 		}
-		// list = smaller;
-		// list.addToRear(pivot);
-		// for(E element : larger) {
-		// 	list.addToRear(element);
-		// }
 
+		list.set(index, pivot);
+		index++;
+
+		Iterator<E> largerIterator = larger.iterator();
+		while (largerIterator.hasNext()) {
+			list.set(index, largerIterator.next());
+			index++;
+		}
 	}
 	
 }
