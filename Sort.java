@@ -63,10 +63,8 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <E extends Comparable<E>> void quicksort(IndexedUnsortedList<E> list) {
-		//if(list.size() == 1 || list.size() == 0) return; // Base case
 		if (list.size() <= 1) return;
 
-		//E pivot = list.get(0);
 		E pivot = list.removeFirst();
 
 		IndexedUnsortedList<E> smaller = newList();
