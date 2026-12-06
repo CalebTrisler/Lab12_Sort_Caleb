@@ -1,6 +1,4 @@
 import java.util.Comparator;
-import java.util.Iterator;
-
 /**
  * Class for sorting lists that implement the IndexedUnsortedList interface,
  * using ordering defined by class of objects in list or a Comparator.
@@ -64,14 +62,13 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <E extends Comparable<E>> void quicksort(IndexedUnsortedList<E> list) {
-		if(list.size() == 1 || list.size() == 0) return; // Base case
+		if(list.size() <= 1) return; // Base case
 
-		E pivot = list.get(0);
+		E pivot = list.removeFirst();
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
-		// TODO make this faster - Jenna
-		for(int i = 1; i <= list.size() - 1; i++) {
-			E element = list.get(i);
+		while (!list.isEmpty()) {
+			E element = list.removeFirst();
 			if(element.compareTo(pivot) < 0) {
 				smaller.add(element);
 			} else {
@@ -82,11 +79,6 @@ public class Sort {
 		quicksort(larger);
 
 		// Combine lists
-		//empty original list of unsorted elements
-		while (!list.isEmpty()){
-			list.removeFirst();
-		}
-
 		//add the sorted smaller elements back in
 		while (!smaller.isEmpty()) {
 			list.addToRear(smaller.removeFirst());
@@ -119,17 +111,14 @@ public class Sort {
 	 *            The Comparator used
 	 */
 	private static <E> void quicksort(IndexedUnsortedList<E> list, Comparator<E> c) {
-		if(list.size() == 1 || list.size() == 0) return; // Base case
+		if(list.size() <= 1) return; // Base case
 
-		E pivot = list.get(0);
+		E pivot = list.removeFirst();
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
 
-		Iterator<E> iterator = list.iterator();
-		iterator.next(); // Skip the first element because is the pivot.
-
-		while (iterator.hasNext()) {
-			E element = iterator.next();
+		while (!list.isEmpty()) {
+			E element = list.removeFirst();
 			if (c.compare(element, pivot) < 0) {
 				smaller.add(element);
 			} else {
@@ -141,22 +130,18 @@ public class Sort {
 		quicksort(larger, c);
 
 		// Combine lists 
-		// TODO make this faster - Aaron & Luis
-		int index = 0;
-		Iterator<E> smallerIterator = smaller.iterator();
-		while (smallerIterator.hasNext()) {
-			list.set(index, smallerIterator.next());
-			index++;
+		while (!smaller.isEmpty()) {
+			list.add(smaller.removeFirst());
 		}
 
-		list.set(index, pivot);
-		index++;
+		//add the pivot in
+		list.add(pivot);
 
-		Iterator<E> largerIterator = larger.iterator();
-		while (largerIterator.hasNext()) {
-			list.set(index, largerIterator.next());
-			index++;
+		//Add the sorted larger elements back in
+		while(!larger.isEmpty()) {
+			list.add(larger.removeFirst());
 		}
+
 	}
 	
 }
