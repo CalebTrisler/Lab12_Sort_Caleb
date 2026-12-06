@@ -72,9 +72,10 @@ public class Sort {
 			if(element.compareTo(pivot) < 0) {
 				smaller.add(element);
 			} else {
-				larger.add(element);
+				larger.addToRear(element);
 			}
 		}
+		
 		quicksort(smaller);
 		quicksort(larger);
 
