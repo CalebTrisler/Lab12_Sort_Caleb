@@ -1,5 +1,4 @@
 import java.util.Comparator;
-
 /**
  * Class for sorting lists that implement the IndexedUnsortedList interface,
  * using ordering defined by class of objects in list or a Comparator.
@@ -63,18 +62,15 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <E extends Comparable<E>> void quicksort(IndexedUnsortedList<E> list) {
-		if (list.size() <= 1) return;
+		if(list.size() <= 1) return; // Base case
 
 		E pivot = list.removeFirst();
-
 		IndexedUnsortedList<E> smaller = newList();
 		IndexedUnsortedList<E> larger = newList();
-
 		while (!list.isEmpty()) {
 			E element = list.removeFirst();
-
-			if (element.compareTo(pivot) < 0) {
-				smaller.addToRear(element);
+			if(element.compareTo(pivot) < 0) {
+				smaller.add(element);
 			} else {
 				larger.addToRear(element);
 			}
@@ -135,17 +131,18 @@ public class Sort {
 		quicksort(larger, c);
 
 		// Combine lists 
-		// TODO make this faster - Aaron & Luis
-		
 		while (!smaller.isEmpty()) {
-			list.addToRear(smaller.removeFirst());
+			list.add(smaller.removeFirst());
 		}
 
-		list.addToRear(pivot);
+		//add the pivot in
+		list.add(pivot);
 
-		while (!larger.isEmpty()) {
-			list.addToRear(larger.removeFirst());
+		//Add the sorted larger elements back in
+		while(!larger.isEmpty()) {
+			list.add(larger.removeFirst());
 		}
+
 	}
 	
 }
